@@ -1,5 +1,23 @@
 # Changelog
 
+## v3.1.3
+
+[compare changes](https://github.com/material-extensions/svg-color-linter/compare/v3.1.2...v3.1.3)
+
+### Fixes
+
+- Correct formatting issue ([1d4c6b98](https://github.com/material-extensions/svg-color-linter/commit/1d4c6b98b9ab81d511470c16945445a996f55e59))
+- **ci:** Update actions to latest ([ae37ef1d](https://github.com/material-extensions/svg-color-linter/commit/ae37ef1d1da23fccb51170291c060178d994af70))
+
+### Chores
+
+- Migrate to node ([e4a7b853](https://github.com/material-extensions/svg-color-linter/commit/e4a7b853f851162cfa863ad3faf6bb7768111c30))
+- Replace third-party deps with Node built-ins ([8b9c4d39](https://github.com/material-extensions/svg-color-linter/commit/8b9c4d39578ad1b4a1fb8a1592896a5c08ff91cc))
+
+### Contributors
+
+- Philipp Kief ([@PKief](https://github.com/PKief))
+
 ## v3.1.2
 
 [compare changes](https://github.com/material-extensions/svg-color-linter/compare/v3.1.1...v3.1.2)
