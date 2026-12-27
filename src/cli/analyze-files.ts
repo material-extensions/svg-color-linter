@@ -1,7 +1,7 @@
 import { glob, readFile } from 'node:fs/promises';
 import { basename, matchesGlob } from 'node:path';
-import * as yaml from 'js-yaml';
 import isSvg from 'is-svg';
+import * as yaml from 'js-yaml';
 import {
   Config,
   getColorsOfFile,
