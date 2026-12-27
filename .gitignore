@@ -9,3 +9,7 @@ dist
 # Tests
 coverage
 .test-build
+
+# Editor files
+*~
+*.un~
