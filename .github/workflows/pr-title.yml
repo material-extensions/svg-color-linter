@@ -1,4 +1,4 @@
-name: ✅ Check PR Title
+name: Check PR Title
 
 on:
   pull_request:
@@ -10,16 +10,16 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ github.event.action == 'opened' || github.event.changes.title != null }}
     steps:
-      - name: 📥 Checkout
+      - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Only fetch the config file from the repository
           sparse-checkout: commitlint.config.js
 
-      - name: 📦 Install dependencies
+      - name: Install dependencies
         run: npm install --global @commitlint/config-conventional commitlint
 
-      - name: 🔍 Check PR title with commitlint
+      - name: Check PR title with commitlint
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: echo "$PR_TITLE" | npx commitlint
