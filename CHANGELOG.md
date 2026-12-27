@@ -1,5 +1,22 @@
 # Changelog
 
+## v3.1.4
+
+[compare changes](https://github.com/material-extensions/svg-color-linter/compare/v3.1.3...v3.1.4)
+
+### Fixes
+
+- Remove emojis ([3a2986f9](https://github.com/material-extensions/svg-color-linter/commit/3a2986f98b0a13a94b8d9d996324575272fc3bba))
+- Update CHANGELOG.md to new format ([91c2b10a](https://github.com/material-extensions/svg-color-linter/commit/91c2b10abc835390de70e1318dafdce864fe8a10))
+
+### Chores
+
+- Remove vim backup files ([478b9d29](https://github.com/material-extensions/svg-color-linter/commit/478b9d2923e7deaed3d82724ff494d87bf1559a0))
+
+### Contributors
+
+- Philipp Kief ([@PKief](https://github.com/PKief))
+
 ## v3.1.3
 
 [compare changes](https://github.com/material-extensions/svg-color-linter/compare/v3.1.2...v3.1.3)
