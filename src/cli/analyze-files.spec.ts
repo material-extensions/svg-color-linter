@@ -1,7 +1,8 @@
-import { afterEach, beforeEach, describe, expect, it } from 'bun:test';
+import assert from 'node:assert/strict';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { afterEach, beforeEach, describe, it } from 'node:test';
 import { analyzeFiles } from './analyze-files';
 
 describe('analyzeFiles', () => {
@@ -29,9 +30,9 @@ describe('analyzeFiles', () => {
   it('expands glob patterns and reports invalid colors', async () => {
     const result = await analyzeFiles([`${directory}/*.svg`], configPath);
 
-    expect(result.invalidColorResults).toHaveLength(1);
-    expect(result.invalidColorResults[0].file).toBe('invalid.svg');
-    expect(result.invalidSvgResults).toEqual([]);
+    assert.strictEqual(result.invalidColorResults.length, 1);
+    assert.strictEqual(result.invalidColorResults[0].file, 'invalid.svg');
+    assert.deepStrictEqual(result.invalidSvgResults, []);
   });
 
   it('honors YAML exclusion patterns', async () => {
@@ -42,7 +43,7 @@ describe('analyzeFiles', () => {
 
     const result = await analyzeFiles([`${directory}/*.svg`], configPath);
 
-    expect(result.invalidColorResults).toEqual([]);
+    assert.deepStrictEqual(result.invalidColorResults, []);
   });
 
   it('accepts explicit file paths without glob expansion', async () => {
@@ -51,7 +52,7 @@ describe('analyzeFiles', () => {
       configPath
     );
 
-    expect(result.invalidColorResults).toEqual([]);
-    expect(result.invalidSvgResults).toEqual([]);
+    assert.deepStrictEqual(result.invalidColorResults, []);
+    assert.deepStrictEqual(result.invalidSvgResults, []);
   });
 });

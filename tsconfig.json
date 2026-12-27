@@ -9,7 +9,7 @@
     "declaration": true,
     "outDir": "./lib/",
     "rootDir": "./src",
-    "types": ["bun", "node"]
+    "types": ["node"]
   },
   "include": ["./src"]
 }

@@ -8,3 +8,4 @@ dist
 
 # Tests
 coverage
+.test-build

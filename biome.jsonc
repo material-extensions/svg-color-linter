@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.10/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "formatter": {
     "enabled": true,
     "formatWithErrors": false,
@@ -16,8 +16,10 @@
       "!**/bin",
       "!**/coverage",
       "!**/node_modules",
+      "!**/.test-build",
       "!**/package.json",
-      "!**/bun.lock"
+      "!**/package-lock.json",
+      "!**/CHANGELOG.md"
     ]
   },
   "assist": {

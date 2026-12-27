@@ -1,9 +1,10 @@
-import { describe, expect, it } from 'bun:test';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
 import { getColorsOfFile } from './get-colors-of-file';
 
 describe('getColorsOfFile', () => {
   it('should return an empty array for an empty string', () => {
-    expect(getColorsOfFile('')).toEqual([]);
+    assert.deepStrictEqual(getColorsOfFile(''), []);
   });
 
   it('should extract colors from fill, stop-color, and stroke attributes', () => {
@@ -12,7 +13,7 @@ describe('getColorsOfFile', () => {
       <rect stroke="#00ff00" />
       <path stop-color="#0000ff" />
     </svg>`;
-    expect(getColorsOfFile(svgContent)).toEqual([
+    assert.deepStrictEqual(getColorsOfFile(svgContent), [
       '#ff0000',
       '#00ff00',
       '#0000ff',
@@ -26,21 +27,21 @@ describe('getColorsOfFile', () => {
         .cls-2 { stroke: #654321; }
       </style>
     </svg>`;
-    expect(getColorsOfFile(svgContent)).toEqual(['#123456', '#654321']);
+    assert.deepStrictEqual(getColorsOfFile(svgContent), ['#123456', '#654321']);
   });
 
   it('should ignore url references', () => {
     const svgContent = `<svg>
       <circle fill="url(#gradient)" />
     </svg>`;
-    expect(getColorsOfFile(svgContent)).toEqual([]);
+    assert.deepStrictEqual(getColorsOfFile(svgContent), []);
   });
 
   it('should ignore the color "none"', () => {
     const svgContent = `<svg>
       <rect fill="none" />
     </svg>`;
-    expect(getColorsOfFile(svgContent)).toEqual([]);
+    assert.deepStrictEqual(getColorsOfFile(svgContent), []);
   });
 
   it('should return unique colors', () => {
@@ -48,7 +49,7 @@ describe('getColorsOfFile', () => {
       <circle fill="#ff0000" />
       <rect fill="#ff0000" />
     </svg>`;
-    expect(getColorsOfFile(svgContent)).toEqual(['#ff0000']);
+    assert.deepStrictEqual(getColorsOfFile(svgContent), ['#ff0000']);
   });
 
   it('should handle mixed cases of color definitions', () => {
@@ -61,7 +62,7 @@ describe('getColorsOfFile', () => {
       </linearGradient>
       <rect fill="url(#gradient)" />
     </svg>`;
-    expect(getColorsOfFile(svgContent)).toEqual([
+    assert.deepStrictEqual(getColorsOfFile(svgContent), [
       '#ff0000',
       '#0000ff',
       '#00ff00',

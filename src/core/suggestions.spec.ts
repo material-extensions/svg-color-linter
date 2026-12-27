@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'bun:test';
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
 import { getSuggestions } from './suggestions';
 
 describe('Get color suggestions', () => {
@@ -11,11 +12,11 @@ describe('Get color suggestions', () => {
       '#E57373',
       '#EF5350',
     ]);
-    expect(result).toHaveLength(5);
+    assert.strictEqual(result.length, 5);
   });
 
   it('should throw an error if the color input value is invalid', () => {
     const color = '#123123123';
-    expect(() => getSuggestions(color, [])).toThrow();
+    assert.throws(() => getSuggestions(color, []));
   });
 });

@@ -12,10 +12,10 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "bun test",
+    "test": "tsc -p tsconfig.json --outDir .test-build && node --test \".test-build/**/*.spec.js\"",
     "lint": "biome check",
-    "format": "bunx @biomejs/biome format --write ./src",
-    "prepublish": "bun run build"
+    "format": "biome format --write ./src",
+    "prepublish": "npm run build"
   },
   "files": [
     "lib/"
@@ -26,7 +26,7 @@
     "Colors"
   ],
   "engines": {
-    "bun": ">=1.0.0"
+    "node": ">=24"
   },
   "author": {
     "name": "Material Extensions",
@@ -44,7 +44,6 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.10",
-    "@types/bun": "^1.4.0",
     "@types/chroma-js": "^3.1.2",
     "@types/is-glob": "^4.0.4",
     "@types/js-yaml": "^4.0.9",
