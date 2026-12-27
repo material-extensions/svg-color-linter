@@ -1,3 +1,5 @@
+const removeDuplicates = (values: string[]): string[] => [...new Set(values)];
+
 export const getColorsOfFile = (svgFileContents: string): string[] => {
   const colorPattern = new RegExp(/(fill|stop-color|stroke)="([^"]+)"/, 'gi');
   const colorPatternCss = new RegExp(/(stroke|fill):\s?([^;"]+)/, 'gi');
@@ -14,6 +16,5 @@ export const getColorsOfFile = (svgFileContents: string): string[] => {
     .filter((c) => !c.match(urlReference))
     .filter((c) => c !== 'none');
 
-  // remove duplicates before returning
-  return [...new Set(result)];
+  return removeDuplicates(result);
 };

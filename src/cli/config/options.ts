@@ -1,13 +1,9 @@
-import minimist from 'minimist';
+import type { ParseArgsConfig } from 'node:util';
 
-const flags: minimist.Opts | undefined = {
-  string: 'config',
-  boolean: ['version', 'help'],
-  alias: { c: 'config', v: 'version', h: 'help' },
-  unknown: () => true,
-  default: { lang: 'en' },
-  '--': true,
-  stopEarly: true,
-};
+const options = {
+  config: { type: 'string', short: 'c' },
+  version: { type: 'boolean', short: 'v' },
+  help: { type: 'boolean', short: 'h' },
+} satisfies NonNullable<ParseArgsConfig['options']>;
 
-export { flags };
+export { options };

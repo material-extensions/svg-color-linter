@@ -4,8 +4,9 @@ import { getInvalidColorsOfFile } from './get-invalid-colors-of-file';
 import { Config, InvalidColorResult } from './models';
 
 describe('getInvalidColorsOfFile', () => {
+  const examplePalette = ['#ff0000', '#00ff00', '#0000ff'];
   const mockConfig: Config = {
-    colors: ['#ff0000', '#00ff00', '#0000ff'], // Example palette
+    colors: examplePalette,
   };
 
   it('should return an empty array if all colors are valid and in the palette', () => {
@@ -20,11 +21,12 @@ describe('getInvalidColorsOfFile', () => {
   it('should identify invalid colors not in the palette', () => {
     const colors = ['#ff0000', '#invalid'];
     const fileName = 'test.svg';
+    const noSuggestionsForUnparsableColor: never[] = [];
     const expected: InvalidColorResult[] = [
       {
         file: fileName,
         invalidColor: '#invalid',
-        suggestions: [], // Assuming getSuggestions returns an empty array for this test
+        suggestions: noSuggestionsForUnparsableColor,
       },
     ];
     assert.deepStrictEqual(

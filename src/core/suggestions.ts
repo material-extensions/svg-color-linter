@@ -2,6 +2,8 @@ import chroma from 'chroma-js';
 import { ColorSuggestion } from './models';
 import { isValidColor, toHexColor } from './utils';
 
+const MAX_SUGGESTIONS = 5;
+
 const getSuggestions = (
   color: string,
   palette: string[]
@@ -21,8 +23,8 @@ const getSuggestions = (
 
   const suggestedColors: ColorSuggestion[] = [];
 
-  // pick five colors with the lowest distance to the input color
-  distances.slice(0, 5).forEach((distance) => {
+  const closestDistances = distances.slice(0, MAX_SUGGESTIONS);
+  closestDistances.forEach((distance) => {
     const suggestedColor = distance.color;
     suggestedColors.push({
       hex: suggestedColor,

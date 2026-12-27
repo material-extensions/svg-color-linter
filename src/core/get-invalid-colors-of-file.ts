@@ -1,4 +1,4 @@
-import { minimatch } from 'minimatch';
+import { matchesGlob } from 'node:path';
 import { Config, InvalidColorResult } from './models';
 import { getSuggestions } from './suggestions';
 import { isValidColor } from './utils';
@@ -9,7 +9,7 @@ export const getInvalidColorsOfFile = (
   config: Config,
   fileName: string
 ): InvalidColorResult[] => {
-  if (config.exclude?.some((pattern) => minimatch(fileName, pattern))) {
+  if (config.exclude?.some((pattern) => matchesGlob(fileName, pattern))) {
     return [];
   }
   return colors.reduce<InvalidColorResult[]>((result, color) => {

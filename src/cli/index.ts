@@ -1,15 +1,16 @@
-import minimist from 'minimist';
+import { parseArgs } from 'node:util';
 import { printHelp } from './commands/printHelp';
 import { printResults } from './commands/printResults';
 import { printVersion } from './commands/printVersion';
-import { flags } from './config/options';
+import { options } from './config/options';
 
 const run = async () => {
-  const args = minimist<{
-    version: undefined;
-    config: string;
-    help: undefined;
-  }>(process.argv.slice(2), flags);
+  const { values, positionals } = parseArgs({
+    args: process.argv.slice(2),
+    options,
+    allowPositionals: true,
+  });
+  const args = { ...values, _: positionals };
 
   if (args.version) {
     printVersion();
@@ -26,8 +27,8 @@ const run = async () => {
     process.exit(1);
   }
 
-  // If no file patterns are provided, print help
-  if (args._.length === 0) {
+  const hasNoFilePatterns = args._.length === 0;
+  if (hasNoFilePatterns) {
     console.log('At least one file pattern must be provided.');
     printHelp();
     process.exit(1);

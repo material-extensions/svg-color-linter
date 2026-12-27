@@ -1,9 +1,7 @@
-import { readFile } from 'node:fs/promises';
-import { basename } from 'node:path';
-import { glob } from 'glob';
-import isGlob from 'is-glob';
+import { glob, readFile } from 'node:fs/promises';
+import { basename, matchesGlob } from 'node:path';
 import * as yaml from 'js-yaml';
-import { minimatch } from 'minimatch';
+import isSvg from 'is-svg';
 import {
   Config,
   getColorsOfFile,
@@ -11,6 +9,11 @@ import {
   Results,
 } from '../core';
 import { containsBase64EncodedString, readSvgFile } from './utils';
+
+const GLOB_SPECIAL_CHARACTERS = /[*?[\]{}()!]/;
+
+const isLiteralPath = (filePattern: string): boolean =>
+  !GLOB_SPECIAL_CHARACTERS.test(filePattern);
 
 export const analyzeFiles = async (
   filePatterns: string[],
@@ -27,19 +30,21 @@ export const analyzeFiles = async (
   const excludePatterns: string[] = config?.exclude || [];
 
   for (const filePattern of filePatterns) {
-    const globFiles = isGlob(filePattern)
-      ? await glob(filePattern)
-      : [filePattern];
+    const globFiles: string[] = [];
+    for await (const entry of glob(filePattern)) {
+      globFiles.push(entry);
+    }
+    if (globFiles.length === 0 && isLiteralPath(filePattern)) {
+      globFiles.push(filePattern);
+    }
 
     for (const fileName of globFiles) {
-      if (excludePatterns.some((pattern) => minimatch(fileName, pattern))) {
+      if (excludePatterns.some((pattern) => matchesGlob(fileName, pattern))) {
         continue;
       }
 
       const svgFileContent = await readSvgFile(fileName);
       const colors = getColorsOfFile(svgFileContent);
-
-      const isSvg = (await import('is-svg')).default;
 
       const fileBasename = basename(fileName);
 
